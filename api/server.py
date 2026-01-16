@@ -8,7 +8,7 @@ from execution.execution_kernel import ExecutionKernel
 from core.audit_logger import log_audit, init_db, DB_PATH
 from agents.policy_interpreter_agent import PolicyInterpreterAgent
 
-ACTIVE_POLICY_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "policies", "active_policy.json")
+ACTIVE_POLICY_FILE = os.path.join(os.path.dirname(__file__), "..", "data", "active_policy.json")
 
 def load_persisted_policy():
     if os.path.exists(ACTIVE_POLICY_FILE):
@@ -182,7 +182,6 @@ def execute(req: ExecuteRequest):
 
 @app.get("/episodic_memory")
 def get_episodic_memory():
-    """Get the episodic memory of recent simulations"""
     return {"episodic_memory": kernel.episodic_memory}
 
 @app.get("/audit_logs")

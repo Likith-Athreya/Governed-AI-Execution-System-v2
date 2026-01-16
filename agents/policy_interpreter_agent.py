@@ -1,14 +1,13 @@
 import json
 from agents.llm_wrapper import get_llm, call_llm, DEFAULT_MODEL
 from langchain_core.prompts import ChatPromptTemplate
+from agents.tools import PolicyConfig
 
 class PolicyInterpreterAgent:
     def __init__(self):
         self.llm = get_llm(DEFAULT_MODEL, 0.0)
 
     def interpret(self, policy_text: str) -> dict:
-        from agents.tools import PolicyConfig
-
         prompt = ChatPromptTemplate.from_messages([
             ("system", "Convert policy text into structured policy configuration."),
             ("human", "Policy text: {policy_text}")

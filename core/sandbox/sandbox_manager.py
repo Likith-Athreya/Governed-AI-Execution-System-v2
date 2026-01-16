@@ -54,7 +54,7 @@ class SandboxManager:
                     "execution_time_ms": duration
                 }
 
-            else:  # SELECT query
+            else:
                 rows = self.cursor.fetchall()
                 duration = round((time.time() - start) * 1000, 2)
 
@@ -82,15 +82,12 @@ class SandboxManager:
         self.conn.close()
 
     def _extract_tables_from_query(self, query: str) -> list:
-        """Extract table names from SQL query"""
         import re
         query_upper = query.strip().upper()
 
-        # Look for FROM clause
         from_match = re.search(r'\bFROM\s+([^\s;]+)', query_upper, re.IGNORECASE)
         if from_match:
             from_clause = from_match.group(1).strip()
-            # Handle JOINs
             tables = []
             for part in from_clause.split('JOIN'):
                 table = part.strip().split()[0].strip()
@@ -98,7 +95,6 @@ class SandboxManager:
                     tables.append(table)
             return tables if tables else [from_clause.split()[0].strip()]
 
-        # Look for table references in query
         table_pattern = r'\b(?:FROM|JOIN|UPDATE)\s+([a-zA-Z_][a-zA-Z0-9_]*)'
         matches = re.findall(table_pattern, query_upper)
         return matches if matches else []
